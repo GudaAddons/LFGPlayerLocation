@@ -4,11 +4,7 @@ Ever looked at the Group Finder and wondered whether that healer is right around
 
 LFG Player Location adds a small line to every solo player in the Group Finder list showing which zone they're in right now. You'll see it on the right side of the row, on the same line as their playstyle:
 
-```
-Ivan Xd  Lvl 18                          [roles]
-Deadmines
-Relaxed                          in The Barrens
-```
+<img width="618" height="655" alt="image" src="https://github.com/user-attachments/assets/7ec8cb3e-d6ee-4d1b-84fd-19d4943b5747" />
 
 So you can pick someone who's actually nearby instead of waiting ten minutes for them to fly across Kalimdor.
 
