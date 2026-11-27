@@ -1,0 +1,4 @@
+package-as: LFGPlayerLocation
+
+ignore:
+  - README.md
