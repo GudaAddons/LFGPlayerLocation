@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: LFG Player Location
+## Notes: Shows where solo players are in the Group Finder browse list.
+## Version: 1.0.0
+
+LFGPlayerLocation.lua
