@@ -2,8 +2,8 @@
 -- browse list, right-aligned on the same line as the playstyle (Relaxed, Competitive...).
 -- Reads areaName from C_LFGList.GetSearchResultPlayerInfo.
 
-local ZONE_COLOR = { r = 0.55, g = 0.85, b = 1.0 } -- light blue
-local DIM_COLOR  = { r = 0.5,  g = 0.5,  b = 0.5 } -- delisted
+local ZONE_COLOR = { r = 0.55, g = 0.85, b = 1.0 }
+local DIM_COLOR  = { r = 0.5,  g = 0.5,  b = 0.5 }
 local RIGHT_INSET = -10
 
 local function IsSecret(v)
@@ -32,13 +32,17 @@ local function OnRowUpdate(row)
 	fs:Hide()
 
 	local info = C_LFGList.GetSearchResultInfo(row.resultID)
-	if not info or info.numMembers ~= 1 then return end -- solo players only
+	if not info then return end
+	local numMembers, isDelisted = info.numMembers, info.isDelisted
+	if IsSecret(numMembers) or IsSecret(isDelisted) then return end
+	if numMembers ~= 1 then return end
 
 	local player = C_LFGList.GetSearchResultPlayerInfo(row.resultID, 1)
-	local zone = player and player.areaName
+	if not player or IsSecret(player) then return end
+	local zone = player.areaName
 	if zone == nil or IsSecret(zone) or zone == "" then return end
 
-	local c = info.isDelisted and DIM_COLOR or ZONE_COLOR
+	local c = isDelisted and DIM_COLOR or ZONE_COLOR
 	fs:SetText("in " .. zone)
 	fs:SetTextColor(c.r, c.g, c.b)
 	fs:Show()
